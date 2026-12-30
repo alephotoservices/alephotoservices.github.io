@@ -257,17 +257,19 @@ main {
 	height: 100%;
 	object-fit: cover;
 	box-shadow: 0 0 0 1px var(--wall), 0 .3rem 1.25rem var(--shadow);
-	transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+	transition: transform .6s cubic-bezier(.2, .8, .2, 1), rotate .9s cubic-bezier(.2, .8, .2, 1);
 }
 
-.pile img:nth-child(1) { z-index: 2; }
-.pile img:nth-child(2) { z-index: 1; rotate: 3deg; }
-.pile img:nth-child(3) { rotate: -2deg; }
-.pile img:nth-child(n + 4) { display: none; }
+/* data-depth is a print's place in the pile: 0 is the cover. */
+.pile img:not([data-depth]) { display: none; }
+.pile [data-depth='0'] { z-index: 2; }
+.pile [data-depth='1'] { z-index: 1; rotate: 3deg; }
+.pile [data-depth='2'] { rotate: -2deg; }
+.pile [data-depth='leaving'] { z-index: 3; }
 
 @media (hover: hover) {
-	.stack:hover img:nth-child(2) { transform: translateX(6%) rotate(5deg); }
-	.stack:hover img:nth-child(3) { transform: translateX(-6%) rotate(-5deg); }
+	.stack:hover [data-depth='1'] { transform: translateX(6%) rotate(5deg); }
+	.stack:hover [data-depth='2'] { transform: translateX(-6%) rotate(-5deg); }
 }
 
 .stack.lifted .pile {
@@ -354,7 +356,7 @@ main {
 
 .strip {
 	--height: calc((100dvh - var(--bar)) * .86);
-	position: absolute;
+	position: fixed;
 	inset: var(--bar) 0 0;
 	display: flex;
 	align-items: center;

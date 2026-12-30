@@ -77,7 +77,7 @@ def stack(entry):
         # Prints are cropped to the cover's shape, so wider ones need more pixels.
         shape = max(ratio, ratio_of(source))
         sizes = f"(min-aspect-ratio: 1) {shape * 20:.0f}vw, {shape * 45:.0f}vw"
-        photos.append(img(source, alt, sizes, "" if i < PILE else ' loading="lazy"'))
+        photos.append(img(source, alt, sizes, f' data-depth="{i}"' if i < PILE else ' loading="lazy"'))
     slug, title = entry["id"], escape(entry["title"])
     markup = [
         f'<a class="stack" id="stack-{slug}" href="#{slug}" aria-label="{title}" style="--ar:{ratio:.4f}">',

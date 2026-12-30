@@ -63,8 +63,14 @@ export function initTable(table) {
 
 	/** Where each print rests in the closed pile; hidden ones sit under the cover. */
 	const pileBoxes = () => {
-		const images = [...open.querySelectorAll('img')];
-		return images.map((img) => boxOf(img.offsetWidth ? img : images[0]));
+		const cover = open.querySelector('[data-depth="0"]');
+		return [...open.querySelectorAll('img')].map((img) => boxOf(img.offsetWidth ? img : cover));
+	};
+
+	/** Fly the prints in the order they are stacked. */
+	const stackingOrder = (i) => {
+		const { depth } = open.querySelectorAll('img')[i].dataset;
+		return depth >= 0 ? prints.length + 3 - depth : prints.length - i;
 	};
 
 	function layout() {
@@ -95,7 +101,7 @@ export function initTable(table) {
 				row.append(
 					...items.map((i) => {
 						const width = ratioOf(prints[i]) * height;
-						Object.assign(prints[i].style, { width: `${width}px`, height: `${height}px`, zIndex: prints.length - i });
+						Object.assign(prints[i].style, { width: `${width}px`, height: `${height}px`, zIndex: stackingOrder(i) });
 						prints[i].firstChild.sizes = `${Math.ceil(width)}px`;
 						return prints[i];
 					}),
@@ -114,7 +120,6 @@ export function initTable(table) {
 		const images = [...stack.querySelectorAll('img')];
 		prints = images.map((img) => button(img, '50vw'));
 		slides = images.map((img) => button(img, `min(88vw, calc(${ratioOf(img)} * 100vh))`));
-		prints.forEach((print, i) => print.addEventListener('click', () => go(`${stack.hash}/${i + 1}`)));
 		slides.forEach((slide, i) => slide.addEventListener('click', () => (i === current ? leave() : slideTo(i))));
 
 		table.showModal();
@@ -174,7 +179,8 @@ export function initTable(table) {
 		mark(i);
 		slideTo(i, 'instant');
 		slides[i].focus({ preventScroll: true });
-		fly(slides[i], from, { duration: 500 });
+		// Fly the photo, not the slide: scroll snapping would chase a moving slide.
+		fly(slides[i].firstChild, from, { duration: 500 });
 	}
 
 	function unview() {
@@ -185,7 +191,7 @@ export function initTable(table) {
 		table.classList.remove('viewing');
 		prints[i].scrollIntoView({ block: 'nearest', behavior: 'instant' });
 		prints[i].focus({ preventScroll: true });
-		fly(prints[i], from, { duration: 500 });
+		fly(prints[i], from, { duration: 350 });
 	}
 
 	/** The slide nearest the middle of the strip, by layout so flights don't count. */
@@ -213,6 +219,10 @@ export function initTable(table) {
 		go(stack.hash);
 	});
 
+	spread.addEventListener('click', (event) => {
+		const i = prints.indexOf(event.target.closest('button'));
+		if (open && i >= 0) go(`${open.hash}/${i + 1}`);
+	});
 	table.querySelector('#close').addEventListener('click', leave);
 	strip.addEventListener('scroll', follow, { passive: true });
 	strip.addEventListener('click', (event) => event.target === strip && leave());

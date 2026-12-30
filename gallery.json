@@ -3,14 +3,14 @@
 		"id": "product",
 		"title": "Product",
 		"photos": {
+			"8.webp": "Cold beer with lime and tortilla chips",
 			"1.jpg": "Kinisi lemon lime and cranberry can buried in limes",
 			"2.jpg": "Kinisi caramel apple and coffee can standing on red apples",
 			"3.jpg": "Kinisi banana and peach can hanging in a net of oranges",
 			"4.webp": "Perfume bottle glowing in front of a neon sign",
 			"5.jpg": "Kinisi cans and carrier bag in hard window light",
 			"6.webp": "Flashlight plunging into dark water",
-			"7.jpg": "Hand carrying a grocery basket of fruit and Kinisi cans",
-			"8.webp": "Cold beer with lime and tortilla chips"
+			"7.jpg": "Hand carrying a grocery basket of fruit and Kinisi cans"
 		}
 	},
 	{
@@ -47,8 +47,8 @@
 		"id": "real-estate",
 		"title": "Real estate",
 		"photos": {
-			"1.webp": "Swimming pool beneath a pink sunset",
 			"2.webp": "Bright dining room with a wood table and woven pendant lamp",
+			"1.webp": "Swimming pool beneath a pink sunset",
 			"3.webp": "Townhomes at dusk",
 			"4.webp": "Warm bedroom lit by two bedside lamps",
 			"5.webp": "Kitchen with cherry cabinets and a granite island",
