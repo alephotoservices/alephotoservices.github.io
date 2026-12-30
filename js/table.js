@@ -21,6 +21,7 @@ export function initTable(table) {
 	let current = null; // the photo being viewed
 	let prints = [];
 	let slides = [];
+	let goingBack = false; // history.back() only lands later
 
 	/* Navigation */
 
@@ -30,7 +31,12 @@ export function initTable(table) {
 	};
 
 	const leave = () => {
-		if (history.state?.inside) return history.back();
+		if (!open || goingBack) return;
+		if (history.state?.inside) {
+			goingBack = true;
+			history.back();
+			return;
+		}
 		const { id, photo } = route();
 		history.replaceState(null, '', photo === null ? location.pathname : `#${id}`);
 		render();
@@ -230,11 +236,20 @@ export function initTable(table) {
 		event.preventDefault();
 		leave();
 	});
-	table.addEventListener('keydown', ({ key }) => {
-		const step = { ArrowLeft: -1, ArrowRight: 1 }[key];
+	// Browsers may close a dialog without asking; the URL still says what is open.
+	table.addEventListener('close', () => open && !table.open && table.showModal());
+	table.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape') {
+			event.preventDefault();
+			leave();
+		}
+		const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
 		if (step && current !== null) slideTo(current + step);
 	});
-	addEventListener('popstate', render);
+	addEventListener('popstate', () => {
+		goingBack = false;
+		render();
+	});
 	let width = innerWidth;
 	addEventListener('resize', () => {
 		if (width === innerWidth) return; // mobile toolbars only change the height

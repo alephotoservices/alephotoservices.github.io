@@ -49,8 +49,8 @@ body {
 }
 
 ::selection {
-	background: var(--burgundy);
-	color: #fff;
+	background: var(--ink);
+	color: var(--wall);
 }
 
 a {
@@ -81,7 +81,8 @@ button {
 .me,
 .bar {
 	--ink: #fff;
-	background: var(--burgundy);
+	--wall: var(--burgundy);
+	background: var(--wall);
 	color: var(--ink);
 }
 

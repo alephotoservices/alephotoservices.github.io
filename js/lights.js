@@ -24,11 +24,13 @@ export function initLights(button) {
 
 	button.addEventListener('click', () => {
 		const lights = isOff() ? 'on' : 'off';
-		localStorage.setItem('lights', lights);
 		reveal(button, () => {
 			root.dataset.lights = lights;
 			sync();
 		}).catch(() => {}); // a second click skips the first reveal
+		try {
+			localStorage.setItem('lights', lights);
+		} catch {} // storage is blocked: the choice lasts until the page closes
 	});
 
 	sync();

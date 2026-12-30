@@ -7,10 +7,12 @@
 import io
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
-from PIL import Image, ImageCms
+from PIL import ExifTags, Image, ImageCms, ImageOps
 
 ROOT = Path(__file__).parent
 ORIGINALS = ROOT / "images/originals"
@@ -23,6 +25,11 @@ PILE = 3  # prints visible in a closed pile; the rest load when it opens
 SRGB = ImageCms.createProfile("sRGB")
 
 
+def has_location(image):
+    gps = image.getexif().get_ifd(ExifTags.IFD.GPSInfo)
+    return ExifTags.GPS.GPSLatitude in gps or b"GPSLatitude" in image.info.get("xmp", b"")
+
+
 def to_srgb(image):
     profile = image.info.get("icc_profile")
     if profile:
@@ -31,56 +38,59 @@ def to_srgb(image):
 
 
 def resize(source):
-    """Return [(url, width, height)] smallest first, creating missing files."""
+    """Write the web versions of a photo and return [(path, width, height)], smallest first."""
     target = WEB / source.relative_to(ORIGINALS).with_suffix("")
     target.parent.mkdir(parents=True, exist_ok=True)
-    versions, image = [], None
+    versions = []
     with Image.open(source) as original:
-        longest = max(original.size)
-        for edge in sorted({min(edge, longest) for edge in LONG_EDGES}):
-            size = tuple(round(side * edge / longest) for side in original.size)
-            path = target.with_name(f"{target.name}-{edge}.webp")
-            if not path.exists() or path.stat().st_mtime < source.stat().st_mtime:
-                image = image or to_srgb(original)
-                image.resize(size, Image.LANCZOS).save(path, quality=QUALITY, method=6)
-            versions.append((path.relative_to(ROOT).as_posix(), *size))
+        if has_location(original):
+            raise SystemExit(f"{source} says where it was taken. Export it without location, then build again.")
+        image = to_srgb(ImageOps.exif_transpose(original))
+    longest = max(image.size)
+    for edge in sorted({min(edge, longest) for edge in LONG_EDGES}):
+        size = tuple(round(side * edge / longest) for side in image.size)
+        path = target.with_name(f"{target.name}-{edge}.webp")
+        image.resize(size, Image.LANCZOS).save(path, quality=QUALITY, method=6)
+        versions.append((path, *size))
     return versions
 
 
-def average_color(url):
-    with Image.open(ROOT / url) as image:
+def url_of(path):
+    return quote(path.relative_to(ROOT).as_posix())
+
+
+def average_color(path):
+    with Image.open(path) as image:
         return "#%02x%02x%02x" % image.convert("RGB").resize((1, 1), Image.BOX).getpixel((0, 0))
 
 
-def img(source, alt, sizes, attributes=""):
-    versions = resize(source)
+def img(versions, alt, sizes, attributes=""):
     smallest, width, height = versions[0]
-    srcset = ", ".join(f"{url} {w}w" for url, w, _ in versions)
+    srcset = ", ".join(f"{url_of(path)} {w}w" for path, w, _ in versions)
     return (
-        f'<img src="{smallest}" srcset="{srcset}" sizes="{sizes}" '
+        f'<img src="{url_of(smallest)}" srcset="{srcset}" sizes="{sizes}" '
         f'width="{width}" height="{height}" alt="{escape(alt)}" '
         f'style="--ar:{width / height:.4f};background-color:{average_color(smallest)}"{attributes}>'
     )
 
 
-def ratio_of(source):
-    with Image.open(source) as image:
-        return image.width / image.height
-
-
 def stack(entry):
     """Return the markup of one pile."""
     sources = [ORIGINALS / entry["id"] / name for name in entry["photos"]]
-    ratio = ratio_of(sources[0])
+    if len({source.stem for source in sources}) < len(sources):
+        raise SystemExit(f"Two photos in {entry['id']} have the same name. Rename one, then build again.")
+    with ThreadPoolExecutor(4) as pool:
+        resized = list(pool.map(resize, sources))
+    ratios = [width / height for (_, width, height), *_ in resized]
     photos = []
-    for i, (source, alt) in enumerate(zip(sources, entry["photos"].values())):
+    for i, (versions, ratio, alt) in enumerate(zip(resized, ratios, entry["photos"].values())):
         # Prints are cropped to the cover's shape, so wider ones need more pixels.
-        shape = max(ratio, ratio_of(source))
+        shape = max(ratios[0], ratio)
         sizes = f"(min-aspect-ratio: 1) {shape * 20:.0f}vw, {shape * 45:.0f}vw"
-        photos.append(img(source, alt, sizes, f' data-depth="{i}"' if i < PILE else ' loading="lazy"'))
+        photos.append(img(versions, alt, sizes, f' data-depth="{i}"' if i < PILE else ' loading="lazy"'))
     slug, title = entry["id"], escape(entry["title"])
     markup = [
-        f'<a class="stack" id="stack-{slug}" href="#{slug}" aria-label="{title}" style="--ar:{ratio:.4f}">',
+        f'<a class="stack" id="stack-{slug}" href="#{slug}" aria-label="{title}" style="--ar:{ratios[0]:.4f}">',
         '\t<span class="pile">',
         *(f"\t\t{photo}" for photo in photos),
         "\t</span>",
@@ -103,7 +113,7 @@ def inject(page, name, content):
 def main():
     gallery = json.loads((ROOT / "gallery.json").read_text("utf-8"))
     wall = "\n".join(['<div class="wall">', *map(stack, gallery), "</div>"])
-    portrait = img(ORIGINALS / "ale.webp", "Ale at sunset", "200px")
+    portrait = img(resize(ORIGINALS / "ale.webp"), "Ale at sunset", "200px")
 
     page = PAGE.read_text("utf-8")
     page = inject(page, "wall", wall)

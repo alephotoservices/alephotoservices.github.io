@@ -4,7 +4,7 @@ A static site on GitHub Pages. Each pile on the wall is one folder in `images/or
 
 ## Add photos
 
-1. Drop the full-size photo into a folder in `images/originals`.
+1. Drop the full-size photo into a folder in `images/originals`. These are public, so export without location data.
 2. List it in `gallery.json` with a short description. The first photo is the cover.
 3. Run `pip install pillow` once, then `python build.py`.
 4. Commit everything.

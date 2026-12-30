@@ -1,21 +1,25 @@
 /**
  * Split photos into full-width rows whose heights land closest to `target`.
- * A pile is small enough to try every split.
+ * plans[n][r] is the best way to lay the first n photos out in r rows.
  */
 export function justify(ratios, { width, target, max, gap }) {
-	let best = { cost: Infinity };
+	const plans = [[{ cost: 0, rows: [] }]];
 
-	for (let splits = 0; splits < 2 ** (ratios.length - 1); splits++) {
-		const rows = [[0]];
-		for (let i = 1; i < ratios.length; i++) {
-			if (splits & (1 << (i - 1))) rows.push([i]);
-			else rows.at(-1).push(i);
+	for (let end = 1; end <= ratios.length; end++) {
+		plans[end] = [];
+		for (let start = 0; start < end; start++) {
+			const items = [...ratios.keys()].slice(start, end);
+			const height = (width - gap * (items.length - 1)) / items.reduce((sum, i) => sum + ratios[i], 0);
+			if (height <= 0) continue; // too many photos for the gaps to fit
+
+			const row = { items, height: Math.min(height, max) };
+			plans[start].forEach((plan, count) => {
+				const cost = plan.cost + Math.log(height / target) ** 2;
+				if (cost < (plans[end][count + 1]?.cost ?? Infinity)) plans[end][count + 1] = { cost, rows: [...plan.rows, row] };
+			});
 		}
-
-		const heights = rows.map((row) => (width - gap * (row.length - 1)) / row.reduce((sum, i) => sum + ratios[i], 0));
-		const cost = heights.reduce((sum, height) => sum + Math.log(height / target) ** 2, 0) / rows.length;
-		if (cost < best.cost) best = { cost, rows, heights };
 	}
 
-	return best.rows.map((items, i) => ({ items, height: Math.min(best.heights[i], max) }));
+	const average = ({ cost, rows }) => cost / rows.length;
+	return plans.at(-1).reduce((best, plan) => (average(plan) < average(best) ? plan : best)).rows;
 }
