@@ -63,30 +63,31 @@ def img(source, alt, sizes, attributes=""):
     )
 
 
-def room(entry, eager):
-    photos = [
-        img(
-            ORIGINALS / entry["id"] / name,
-            alt,
-            "(min-width: 800px) 45vw, 80vw",
-            "" if eager and i < PILE else ' loading="lazy"',
-        )
-        for i, (name, alt) in enumerate(entry["photos"].items())
-    ]
-    cover_ratio = re.search(r"--ar:([\d.]+)", photos[0])[1]
+def ratio_of(source):
+    with Image.open(source) as image:
+        return image.width / image.height
+
+
+def stack(entry):
+    """Return the markup of one pile."""
+    sources = [ORIGINALS / entry["id"] / name for name in entry["photos"]]
+    ratio = ratio_of(sources[0])
+    photos = []
+    for i, (source, alt) in enumerate(zip(sources, entry["photos"].values())):
+        # Prints are cropped to the cover's shape, so wider ones need more pixels.
+        shape = max(ratio, ratio_of(source))
+        sizes = f"(min-aspect-ratio: 1) {shape * 20:.0f}vw, {shape * 45:.0f}vw"
+        photos.append(img(source, alt, sizes, "" if i < PILE else ' loading="lazy"'))
     slug, title = entry["id"], escape(entry["title"])
-    return "\n".join(
-        [
-            f'<section class="room" id="room-{slug}">',
-            f'\t<a class="stack" id="stack-{slug}" href="#{slug}" aria-label="{title}" style="--ar:{cover_ratio}">',
-            '\t\t<span class="pile">',
-            *(f"\t\t\t{photo}" for photo in photos),
-            "\t\t</span>",
-            f'\t\t<span class="title">{title}</span>',
-            "\t</a>",
-            "</section>",
-        ]
-    )
+    markup = [
+        f'<a class="stack" id="stack-{slug}" href="#{slug}" aria-label="{title}" style="--ar:{ratio:.4f}">',
+        '\t<span class="pile">',
+        *(f"\t\t{photo}" for photo in photos),
+        "\t</span>",
+        f'\t<span class="title">{title}</span>',
+        "</a>",
+    ]
+    return "\n".join(markup)
 
 
 def inject(page, name, content):
@@ -101,12 +102,10 @@ def inject(page, name, content):
 
 def main():
     gallery = json.loads((ROOT / "gallery.json").read_text("utf-8"))
-    index = "\n".join(f'<a href="#room-{entry["id"]}">{escape(entry["title"])}</a>' for entry in gallery)
-    wall = "\n".join(room(entry, eager=i == 0) for i, entry in enumerate(gallery))
-    portrait = img(ORIGINALS / "ale.webp", "Ale at sunset", "(min-width: 800px) 30vw, 60vw", ' loading="lazy"')
+    wall = "\n".join(['<div class="wall">', *map(stack, gallery), "</div>"])
+    portrait = img(ORIGINALS / "ale.webp", "Ale at sunset", "200px")
 
     page = PAGE.read_text("utf-8")
-    page = inject(page, "index", index)
     page = inject(page, "wall", wall)
     page = inject(page, "portrait", portrait)
     PAGE.write_text(page, "utf-8", newline="\n")

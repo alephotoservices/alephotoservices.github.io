@@ -63,19 +63,29 @@ export function initTable(table) {
 
 	/** Where each print rests in the closed pile; hidden ones sit under the cover. */
 	const pileBoxes = () => {
-		const images = [...open.querySelectorAll('.pile > img')];
+		const images = [...open.querySelectorAll('img')];
 		return images.map((img) => boxOf(img.offsetWidth ? img : images[0]));
 	};
 
 	function layout() {
 		const edge = parseFloat(getComputedStyle(table.querySelector('.bar')).paddingLeft);
-		const gap = Math.max(12, innerWidth * .025);
-		const rows = justify(prints.map(ratioOf), {
-			width: table.clientWidth - edge * 2,
-			target: Math.min(innerHeight * .46, innerWidth * .72),
+		const gap = Math.max(12, innerWidth * .015);
+		const ratios = prints.map(ratioOf);
+		const width = table.clientWidth - edge * 2;
+		// The height at which the whole pile would just fill one screen.
+		const fit = Math.sqrt((width * innerHeight * .6) / ratios.reduce((sum, ratio) => sum + ratio));
+		const rows = justify(ratios, {
+			width,
+			target: Math.max(innerWidth < 800 ? innerWidth * .5 : 0, Math.min(fit, innerHeight * .46)),
 			max: innerHeight * .78,
 			gap,
 		});
+
+		// Nearly fits? Shrink it the rest of the way rather than scroll for a little more.
+		const { paddingTop, paddingBottom } = getComputedStyle(spread);
+		const room = innerHeight - table.querySelector('.bar').offsetHeight - parseFloat(paddingTop) - parseFloat(paddingBottom);
+		const shrink = (room - gap * (rows.length - 1)) / rows.reduce((sum, { height }) => sum + height, 0);
+		if (shrink > (innerWidth < 800 ? .85 : .6) && shrink < 1) rows.forEach((row) => (row.height *= shrink));
 
 		spread.style.setProperty('--gap', `${gap}px`);
 		spread.replaceChildren(
@@ -101,13 +111,14 @@ export function initTable(table) {
 		title.textContent = stack.querySelector('.title').textContent;
 
 		const boxes = pileBoxes();
-		const images = [...stack.querySelectorAll('.pile > img')];
+		const images = [...stack.querySelectorAll('img')];
 		prints = images.map((img) => button(img, '50vw'));
 		slides = images.map((img) => button(img, `min(88vw, calc(${ratioOf(img)} * 100vh))`));
 		prints.forEach((print, i) => print.addEventListener('click', () => go(`${stack.hash}/${i + 1}`)));
 		slides.forEach((slide, i) => slide.addEventListener('click', () => (i === current ? leave() : slideTo(i))));
 
 		table.showModal();
+		table.focus();
 		table.scrollTop = 0;
 		layout();
 		strip.replaceChildren(...slides);
@@ -195,7 +206,7 @@ export function initTable(table) {
 
 	/* Events */
 
-	document.querySelector('.rooms').addEventListener('click', (event) => {
+	document.querySelector('.wall').addEventListener('click', (event) => {
 		const stack = event.target.closest('.stack');
 		if (!stack || event.metaKey || event.ctrlKey || event.shiftKey) return;
 		event.preventDefault();

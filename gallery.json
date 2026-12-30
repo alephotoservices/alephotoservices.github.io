@@ -1,13 +1,16 @@
 [
 	{
-		"id": "kinisi",
-		"title": "Kinisi",
+		"id": "product",
+		"title": "Product",
 		"photos": {
 			"1.jpg": "Kinisi lemon lime and cranberry can buried in limes",
 			"2.jpg": "Kinisi caramel apple and coffee can standing on red apples",
-			"4.jpg": "Kinisi banana and peach can hanging in a net of oranges",
-			"3.jpg": "Kinisi cans and carrier bag in hard window light",
-			"5.jpg": "Hand carrying a grocery basket of fruit and Kinisi cans"
+			"3.jpg": "Kinisi banana and peach can hanging in a net of oranges",
+			"4.webp": "Perfume bottle glowing in front of a neon sign",
+			"5.jpg": "Kinisi cans and carrier bag in hard window light",
+			"6.webp": "Flashlight plunging into dark water",
+			"7.jpg": "Hand carrying a grocery basket of fruit and Kinisi cans",
+			"8.webp": "Cold beer with lime and tortilla chips"
 		}
 	},
 	{
@@ -21,74 +24,41 @@
 		}
 	},
 	{
-		"id": "color",
-		"title": "Portraits in color",
+		"id": "portraits",
+		"title": "Portraits",
 		"photos": {
 			"1.webp": "Portrait split between violet and red light",
-			"2.webp": "Eyes above a sheet of paper in magenta light",
-			"3.webp": "Close portrait of a woman in round glasses"
+			"2.webp": "Woman lying in a pool of red light in a dark park",
+			"3.webp": "Woman on a bench under a glowing umbrella in the rain",
+			"4.webp": "Eyes above a sheet of paper in magenta light",
+			"5.webp": "Tattooed woman in lace lit by flash on the grass",
+			"6.webp": "Woman leaning on a palm at golden hour",
+			"7.webp": "Woman sitting on a wet tennis court at night",
+			"8.webp": "Close portrait of a woman in round glasses",
+			"9.webp": "Woman in a long black dress against a pine tree",
+			"10.webp": "Woman with a clear umbrella on a flooded street",
+			"11.webp": "Woman asleep on the grass in a sliver of light",
+			"12.webp": "Three friends leaning together under an oak",
+			"13.webp": "Lone figure in a lit pavilion surrounded by darkness",
+			"14.webp": "Woman lying between trees in warm light"
 		}
 	},
 	{
-		"id": "exteriors",
-		"title": "Exteriors",
+		"id": "real-estate",
+		"title": "Real estate",
 		"photos": {
 			"1.webp": "Swimming pool beneath a pink sunset",
-			"2.webp": "Townhomes at dusk",
-			"3.webp": "Palms over the Village Cove entrance sign",
-			"4.webp": "White brick ranch house among pine trees"
-		}
-	},
-	{
-		"id": "night",
-		"title": "Portraits at night",
-		"photos": {
-			"1.webp": "Woman lying in a pool of red light in a dark park",
-			"2.webp": "Tattooed woman in lace lit by flash on the grass",
-			"3.webp": "Woman in a long black dress against a pine tree",
-			"4.webp": "Woman asleep on the grass in a sliver of light",
-			"5.webp": "Lone figure in a lit pavilion surrounded by darkness",
-			"6.webp": "Woman lying between trees in warm light"
-		}
-	},
-	{
-		"id": "product",
-		"title": "Product",
-		"photos": {
-			"1.webp": "Perfume bottle glowing in front of a neon sign",
-			"2.webp": "Cold beer with lime and tortilla chips",
-			"3.webp": "Flashlight plunging into dark water"
-		}
-	},
-	{
-		"id": "rain",
-		"title": "Portraits in rain",
-		"photos": {
-			"1.webp": "Woman on a bench under a glowing umbrella in the rain",
-			"2.webp": "Woman sitting on a wet tennis court at night",
-			"3.webp": "Woman with a clear umbrella on a flooded street"
-		}
-	},
-	{
-		"id": "interiors",
-		"title": "Interiors",
-		"photos": {
-			"1.webp": "Bright dining room with a wood table and woven pendant lamp",
-			"2.webp": "Warm bedroom lit by two bedside lamps",
-			"3.webp": "Kitchen with cherry cabinets and a granite island",
-			"4.webp": "Living room with a gray sofa and glass pendant lights",
-			"5.webp": "White bathroom with a marble vanity",
-			"6.webp": "RV lounge with palms outside the window",
-			"7.webp": "Loft office with a roll-top desk and built-in shelves",
-			"8.webp": "Tiled entry hall with a staircase"
-		}
-	},
-	{
-		"id": "daylight",
-		"title": "Portraits by day",
-		"photos": {
-			"1.webp": "Woman leaning on a palm at golden hour",
-			"2.webp": "Three friends leaning together under an oak"
+			"2.webp": "Bright dining room with a wood table and woven pendant lamp",
+			"3.webp": "Townhomes at dusk",
+			"4.webp": "Warm bedroom lit by two bedside lamps",
+			"5.webp": "Kitchen with cherry cabinets and a granite island",
+			"6.webp": "White brick ranch house among pine trees",
+			"7.webp": "Living room with a gray sofa and glass pendant lights",
+			"8.webp": "Palms over the Village Cove entrance sign",
+			"9.webp": "White bathroom with a marble vanity",
+			"10.webp": "RV lounge with palms outside the window",
+			"11.webp": "Loft office with a roll-top desk and built-in shelves",
+			"12.webp": "Tiled entry hall with a staircase"
 		}
 	}
 ]
