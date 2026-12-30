@@ -10,7 +10,7 @@ A static site on GitHub Pages. Each pile on the wall is one folder in `images/or
 4. Commit everything.
 
 A new pile is a new folder plus a new entry in `gallery.json`.
-Phones place piles by the `order` rules in `style.css`.
+Phones and wide screens place piles by the `order` rules in `style.css`.
 
 ## Preview
 

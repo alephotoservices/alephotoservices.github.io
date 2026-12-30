@@ -145,7 +145,7 @@ button {
 }
 
 @media (max-width: 799.98px) {
-	/* Small screens pair the piles into rows, so they need their own order. */
+	/* Paired rows ignore the columns, so they need their own order. */
 	#stack-kinisi { order: 1; }
 	#stack-color { order: 2; }
 	#stack-weddings { order: 3; }
@@ -218,6 +218,33 @@ button {
 	}
 }
 
+/* Wide screens: two rows, so the piles never outgrow the window's height. */
+@media (min-width: 800px) and (min-aspect-ratio: 3/2) {
+	.wall {
+		display: flex;
+		gap: 3.5vw 4vw;
+		padding-bottom: 7vw;
+	}
+
+	.column {
+		display: contents;
+	}
+
+	.stack {
+		flex-basis: calc(var(--ar) * 16vw);
+	}
+
+	#stack-kinisi { order: 1; }
+	#stack-weddings { order: 2; }
+	#stack-color { order: 3; }
+	#stack-exteriors { order: 4; }
+	#stack-rain { order: 5; }
+	#stack-night { order: 6; }
+	#stack-interiors { order: 7; }
+	#stack-daylight { order: 8; }
+	#stack-product { order: 9; }
+}
+
 /* Contact */
 
 .contact {
@@ -268,6 +295,21 @@ button {
 
 	.contact li a {
 		font-size: 4.9vw;
+	}
+}
+
+@media (min-width: 800px) and (min-aspect-ratio: 3/2) {
+	.contact {
+		grid-template-columns: auto 1fr;
+	}
+
+	.contact img {
+		width: auto;
+		height: min(60vh, 34vw);
+	}
+
+	.contact li a {
+		font-size: 3.6vw;
 	}
 }
 
@@ -341,7 +383,7 @@ button {
 }
 
 .strip {
-	--height: calc(100dvh - var(--bar) - 2rem);
+	--height: calc((100dvh - var(--bar)) * .86);
 	position: absolute;
 	inset: var(--bar) 0 0;
 	display: flex;
