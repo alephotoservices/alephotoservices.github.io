@@ -1,0 +1,102 @@
+{
+	"columns": [
+		[
+			{
+				"id": "kinisi",
+				"title": "Kinisi",
+				"photos": {
+					"1.jpg": "Kinisi lemon lime and cranberry can buried in limes",
+					"2.jpg": "Kinisi caramel apple and coffee can standing on red apples",
+					"4.jpg": "Kinisi banana and peach can hanging in a net of oranges",
+					"3.jpg": "Kinisi cans and carrier bag in hard window light",
+					"5.jpg": "Hand carrying a grocery basket of fruit and Kinisi cans"
+				}
+			},
+			{
+				"id": "rain",
+				"title": "Portraits in rain",
+				"photos": {
+					"1.webp": "Woman on a bench under a glowing umbrella in the rain",
+					"2.webp": "Woman sitting on a wet tennis court at night",
+					"3.webp": "Woman with a clear umbrella on a flooded street"
+				}
+			},
+			{
+				"id": "interiors",
+				"title": "Interiors",
+				"photos": {
+					"1.webp": "Bright dining room with a wood table and woven pendant lamp",
+					"2.webp": "Warm bedroom lit by two bedside lamps",
+					"3.webp": "Kitchen with cherry cabinets and a granite island",
+					"4.webp": "Living room with a gray sofa and glass pendant lights",
+					"5.webp": "White bathroom with a marble vanity",
+					"6.webp": "RV lounge with palms outside the window",
+					"7.webp": "Loft office with a roll-top desk and built-in shelves",
+					"8.webp": "Tiled entry hall with a staircase"
+				}
+			}
+		],
+		[
+			{
+				"id": "weddings",
+				"title": "Weddings",
+				"photos": {
+					"1.webp": "Bride and groom kissing beneath a floral arch",
+					"2.webp": "Groom holding a baby beside the laughing bride",
+					"3.webp": "Newlyweds laughing with family on the steps",
+					"4.webp": "Reception table set in red and green beneath palms"
+				}
+			},
+			{
+				"id": "exteriors",
+				"title": "Exteriors",
+				"photos": {
+					"1.webp": "Swimming pool beneath a pink sunset",
+					"2.webp": "Townhomes at dusk",
+					"3.webp": "Palms over the Village Cove entrance sign",
+					"4.webp": "White brick ranch house among pine trees"
+				}
+			},
+			{
+				"id": "night",
+				"title": "Portraits at night",
+				"photos": {
+					"1.webp": "Woman lying in a pool of red light in a dark park",
+					"2.webp": "Tattooed woman in lace lit by flash on the grass",
+					"3.webp": "Woman in a long black dress against a pine tree",
+					"4.webp": "Woman asleep on the grass in a sliver of light",
+					"5.webp": "Lone figure in a lit pavilion surrounded by darkness",
+					"6.webp": "Woman lying between trees in warm light"
+				}
+			}
+		],
+		[
+			{
+				"id": "color",
+				"title": "Portraits in color",
+				"photos": {
+					"1.webp": "Portrait split between violet and red light",
+					"2.webp": "Eyes above a sheet of paper in magenta light",
+					"3.webp": "Close portrait of a woman in round glasses"
+				}
+			},
+			{
+				"id": "daylight",
+				"title": "Portraits by day",
+				"photos": {
+					"1.webp": "Woman leaning on a palm at golden hour",
+					"2.webp": "Three friends leaning together under an oak"
+				}
+			},
+			{
+				"id": "product",
+				"title": "Product",
+				"photos": {
+					"1.webp": "Perfume bottle glowing in front of a neon sign",
+					"2.webp": "Cold beer with lime and tortilla chips",
+					"3.webp": "Flashlight plunging into dark water"
+				}
+			}
+		]
+	]
+}
