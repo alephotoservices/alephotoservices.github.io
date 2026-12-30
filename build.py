@@ -63,25 +63,28 @@ def img(source, alt, sizes, attributes=""):
     )
 
 
-def stack(entry, eager):
+def room(entry, eager):
     photos = [
         img(
             ORIGINALS / entry["id"] / name,
             alt,
-            "(min-width: 800px) 30vw, 60vw",
+            "(min-width: 800px) 45vw, 80vw",
             "" if eager and i < PILE else ' loading="lazy"',
         )
         for i, (name, alt) in enumerate(entry["photos"].items())
     ]
     cover_ratio = re.search(r"--ar:([\d.]+)", photos[0])[1]
+    slug, title = entry["id"], escape(entry["title"])
     return "\n".join(
         [
-            f'<a class="stack" id="stack-{entry["id"]}" href="#{entry["id"]}" style="--ar:{cover_ratio}">',
-            '\t<span class="pile">',
-            *(f"\t\t{photo}" for photo in photos),
-            "\t</span>",
-            f'\t<span class="title">{escape(entry["title"])}</span>',
-            "</a>",
+            f'<section class="room" id="room-{slug}">',
+            f'\t<a class="stack" id="stack-{slug}" href="#{slug}" aria-label="{title}" style="--ar:{cover_ratio}">',
+            '\t\t<span class="pile">',
+            *(f"\t\t\t{photo}" for photo in photos),
+            "\t\t</span>",
+            f'\t\t<span class="title">{title}</span>',
+            "\t</a>",
+            "</section>",
         ]
     )
 
@@ -97,16 +100,13 @@ def inject(page, name, content):
 
 
 def main():
-    columns = json.loads((ROOT / "gallery.json").read_text("utf-8"))["columns"]
-    wall = "\n".join(
-        '<div class="column">\n'
-        + "\n".join(stack(entry, eager=row == 0) for row, entry in enumerate(column))
-        + "\n</div>"
-        for column in columns
-    )
+    gallery = json.loads((ROOT / "gallery.json").read_text("utf-8"))
+    index = "\n".join(f'<a href="#room-{entry["id"]}">{escape(entry["title"])}</a>' for entry in gallery)
+    wall = "\n".join(room(entry, eager=i == 0) for i, entry in enumerate(gallery))
     portrait = img(ORIGINALS / "ale.webp", "Ale at sunset", "(min-width: 800px) 30vw, 60vw", ' loading="lazy"')
 
     page = PAGE.read_text("utf-8")
+    page = inject(page, "index", index)
     page = inject(page, "wall", wall)
     page = inject(page, "portrait", portrait)
     PAGE.write_text(page, "utf-8", newline="\n")

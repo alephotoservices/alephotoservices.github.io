@@ -63,16 +63,16 @@ export function initTable(table) {
 
 	/** Where each print rests in the closed pile; hidden ones sit under the cover. */
 	const pileBoxes = () => {
-		const images = [...open.querySelectorAll('img')];
+		const images = [...open.querySelectorAll('.pile > img')];
 		return images.map((img) => boxOf(img.offsetWidth ? img : images[0]));
 	};
 
 	function layout() {
 		const edge = parseFloat(getComputedStyle(table.querySelector('.bar')).paddingLeft);
-		const gap = innerWidth < 800 ? 10 : 20;
+		const gap = Math.max(12, innerWidth * .025);
 		const rows = justify(prints.map(ratioOf), {
 			width: table.clientWidth - edge * 2,
-			target: Math.min(innerHeight * .5, innerWidth * .72),
+			target: Math.min(innerHeight * .46, innerWidth * .72),
 			max: innerHeight * .78,
 			gap,
 		});
@@ -101,7 +101,7 @@ export function initTable(table) {
 		title.textContent = stack.querySelector('.title').textContent;
 
 		const boxes = pileBoxes();
-		const images = [...stack.querySelectorAll('img')];
+		const images = [...stack.querySelectorAll('.pile > img')];
 		prints = images.map((img) => button(img, '50vw'));
 		slides = images.map((img) => button(img, `min(88vw, calc(${ratioOf(img)} * 100vh))`));
 		prints.forEach((print, i) => print.addEventListener('click', () => go(`${stack.hash}/${i + 1}`)));
@@ -195,7 +195,7 @@ export function initTable(table) {
 
 	/* Events */
 
-	document.querySelector('.wall').addEventListener('click', (event) => {
+	document.querySelector('.rooms').addEventListener('click', (event) => {
 		const stack = event.target.closest('.stack');
 		if (!stack || event.metaKey || event.ctrlKey || event.shiftKey) return;
 		event.preventDefault();

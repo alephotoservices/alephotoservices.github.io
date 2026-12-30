@@ -1,6 +1,12 @@
-const EASE = 'cubic-bezier(.2, .8, .2, 1)';
+export const EASE = 'cubic-bezier(.2, .8, .2, 1)';
 
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+function angleOf(element) {
+	const { rotate, transform } = getComputedStyle(element);
+	const { a, b } = new DOMMatrix(transform);
+	return (parseFloat(rotate) || 0) + (Math.atan2(b, a) * 180) / Math.PI;
+}
 
 /** Where an element sits on screen, before rotation. */
 export function boxOf(element) {
@@ -10,7 +16,7 @@ export function boxOf(element) {
 		y: top + height / 2,
 		width: element.offsetWidth,
 		height: element.offsetHeight,
-		angle: parseFloat(getComputedStyle(element).rotate) || 0,
+		angle: angleOf(element),
 	};
 }
 
